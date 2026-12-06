@@ -1,0 +1,13 @@
+# Only direct/top-level dependencies are pinned with a floor version; pip
+# will resolve compatible transitive dependencies (curl_cffi, requests,
+# pandas, numpy, etc.) itself. This avoids the previous requirements.txt,
+# which pinned exact versions of transitive packages (including some
+# non-existent/future "certifi==2026.10.19") that made `pip install -r
+# requirements.txt` fail outright.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# `yf.screen` (sector top performers) and `YFRateLimitError` (imported by
+# stock_router) arrived in 0.2.52; 0.2.54 is the oldest release the offline
+# suite has been run on (it passes there and on 1.7.0).
+yfinance>=0.2.54
+pandas>=2.0
